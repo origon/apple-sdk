@@ -13,8 +13,8 @@ let package = Package(
     targets: [
         .binaryTarget(
             name: "COrigonSDK",
-            url: "https://github.com/Origon/apple-sdk/releases/download/v0.4.3/COrigonSDK.xcframework.zip",
-            checksum: "5f67b52d89683f76a9cec4b47ce3e91150f2538f94728400b8db5ef24321972a"
+            url: "https://github.com/Origon/apple-sdk/releases/download/v0.4.4/COrigonSDK.xcframework.zip",
+            checksum: "f7ea92df9358348c79526d787256cb98a09db311fb099f216a83b84592242089"
         ),
         .target(
             name: "OrigonSDK",
