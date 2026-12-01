@@ -1702,12 +1702,16 @@ public final class OrigonClient: @unchecked Sendable {
 
     /// The denoiser model folder, or nil (the denoiser stays off) when it cannot be made.
     private static func modelsRoot() -> String? {
-        try? ChatCacheStorage.prepareModels().path
+        #if os(iOS)
+        return nil
+        #else
+        return try? ChatCacheStorage.prepareModels().path
+        #endif
     }
 
-    /// What the SDK's noise suppression is now. Process-wide. iOS and macOS run the
-    /// denoiser over VoiceProcessingIO once its model is fetched (`.modelUnavailable`
-    /// until then).
+    /// What the SDK's noise suppression is now. Process-wide. macOS runs the denoiser
+    /// over VoiceProcessingIO once its model is fetched (`.modelUnavailable` until
+    /// then); iOS keeps VoiceProcessingIO alone (`.unsupported`).
     public static var noiseSuppressionState: NoiseSuppressionState {
         let raw = session_noise_suppression_state()
         defer { session_string_free(raw) }

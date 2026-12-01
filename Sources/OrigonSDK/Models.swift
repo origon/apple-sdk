@@ -120,9 +120,9 @@ public enum AudioOutputRoute: Int32, Sendable {
     case bluetooth = 2
 }
 
-/// Why the SDK's denoiser noise suppression is not what capture runs. iOS and macOS
-/// run the denoiser over VoiceProcessingIO; until its model is fetched they report
-/// `.modelUnavailable`.
+/// Why the SDK's denoiser noise suppression is not what capture runs. macOS runs the
+/// denoiser over VoiceProcessingIO and reports `.modelUnavailable` until its model is
+/// fetched. iOS keeps VoiceProcessingIO alone and reports `.unsupported`.
 public enum NoiseSuppressionReason: String, Sendable, Decodable {
     /// The denoiser runs, or will at the next capture.
     case none
